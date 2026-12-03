@@ -26,7 +26,7 @@ public class Siege extends Warfare {
     @Nullable private LocalDateTime startTime;
     @Nullable private OfflinePlayer player;
     private boolean control;
-    private long controlTime;
+    private LocalDateTime controlTime;
 
     public Siege(@NotNull String siegeName, @NotNull SiegeConfig siegeConfig) {
         name = siegeName;
@@ -70,8 +70,8 @@ public class Siege extends Warfare {
     public boolean leaderIsInControl() {return control;}
 
     public void setLeaderInControl(boolean b) {control = b;}
-    public void setControlTime(long controlTime) { this.controlTime = controlTime; }
-    public long getControlTime() { return controlTime; }
+    public void setControlTime(LocalDateTime controlTime) { this.controlTime = controlTime; }
+    public LocalDateTime getControlTime() { return controlTime; }
 
     public void start(@NotNull Player player, long cost) {
         for (String startCommand : config.getCommandsOnStart()) {

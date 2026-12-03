@@ -64,14 +64,15 @@ public class SiegeProgressTask extends SiegeTask {
         }
 
         // Victory Timer
-        if (siege.leaderIsInControl() && siege.getConfig().getVictoryTimer() > 0) {
-            long timer = siege.getControlTime() + timePassed.getSeconds();
-            if (timer >= siege.getConfig().getVictoryTimer())
-                endSiege();
-            else
-                siege.setControlTime(timer);
-        } else {
-            siege.setControlTime(0);
+        if (siege.getConfig().getVictoryTimer() > 0) {
+            if (siege.leaderIsInControl()) {
+                long timer = Duration.between(siege.getControlTime(), LocalDateTime.now()).toSeconds();
+                if (timer >= siege.getConfig().getVictoryTimer())
+                    endSiege();
+
+            } else {
+                siege.setControlTime(LocalDateTime.now());
+            }
         }
 
         if (timeLeft % Config.SiegeTaskSeconds != 0)

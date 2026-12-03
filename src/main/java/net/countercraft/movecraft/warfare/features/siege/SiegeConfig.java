@@ -145,7 +145,7 @@ public class SiegeConfig {
         return suddenDeathDuration;
     }
 
-    public int getVictoryTimer() { return victoryTimer; }
+    public long getVictoryTimer() { return victoryTimer; }
 
     public boolean isDoubleCostPerOwnedSiegeRegion() {
         return doubleCostPerOwnedSiegeRegion;
