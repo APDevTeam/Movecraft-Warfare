@@ -94,6 +94,7 @@ public class Siege extends Warfare {
                 name, player.getName(), cost));
         MovecraftRepair.getInstance().getEconomy().withdrawPlayer(player, cost);
         startTime = LocalDateTime.now();
+        controlTime = LocalDateTime.now();
         this.player = player;
         this.control = true;
         setStage(Stage.PREPARATION);
