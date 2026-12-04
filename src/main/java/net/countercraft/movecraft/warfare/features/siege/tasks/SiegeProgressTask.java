@@ -71,14 +71,15 @@ public class SiegeProgressTask extends SiegeTask {
                 siege.setStage(Siege.Stage.CAPTURING);
             } else if (!siege.leaderIsInControl() && siege.getStage().get() == Siege.Stage.CAPTURING) {
                 siege.setStage(Siege.Stage.IN_PROGRESS);
-                if (timeLeft < siege.getConfig().getVictoryTimer())
-                    endSiege(); // It's impossible to win now, so end the siege
             }
             // Capturing logic
             if (siege.getStage().get() == Siege.Stage.CAPTURING) {
                 long timer = Duration.between(siege.getControlTime(), LocalDateTime.now()).toSeconds();
                 if (timer >= siege.getConfig().getVictoryTimer())
                     endSiege();
+            } else {
+                if (timeLeft < siege.getConfig().getVictoryTimer())
+                    endSiege(); // It's impossible to win now, so end the siege
             }
         }
 
