@@ -69,7 +69,8 @@ public class SiegeProgressTask extends SiegeTask {
                 long timer = Duration.between(siege.getControlTime(), LocalDateTime.now()).toSeconds();
                 if (timer >= siege.getConfig().getVictoryTimer())
                     endSiege();
-
+                else
+                    siege.setStage(Siege.Stage.CAPTURING);
             } else {
                 siege.setControlTime(LocalDateTime.now());
             }

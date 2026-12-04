@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public class Siege extends Warfare {
     public enum Stage {
-        SUDDEN_DEATH, IN_PROGRESS, PREPARATION, INACTIVE
+        CAPTURING, SUDDEN_DEATH, IN_PROGRESS, PREPARATION, INACTIVE
     }
 
     @NotNull private final String name;
