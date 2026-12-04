@@ -65,18 +65,20 @@ public class SiegeProgressTask extends SiegeTask {
 
         // Victory Timer
         if (siege.getConfig().getVictoryTimer() > 0) {
+            // Handle state transitions
             if (siege.leaderIsInControl() && siege.getStage().get() == Siege.Stage.IN_PROGRESS) {
-                long timer = Duration.between(siege.getControlTime(), LocalDateTime.now()).toSeconds();
-                if (timer >= siege.getConfig().getVictoryTimer())
-                    endSiege();
-                else
-                    if (siege.getStage().get() == Siege.Stage.IN_PROGRESS)
-                        siege.setStage(Siege.Stage.CAPTURING);
-            } else if (siege.getStage().get() == Siege.Stage.CAPTURING) {
+                siege.setStage(Siege.Stage.CAPTURING);
+            } else if (!siege.leaderIsInControl() && siege.getStage().get() == Siege.Stage.CAPTURING) {
                 siege.setStage(Siege.Stage.IN_PROGRESS);
                 siege.setControlTime(LocalDateTime.now());
                 if (timeLeft < siege.getConfig().getVictoryTimer())
                     endSiege(); // It's impossible to win now, so end the siege
+            }
+            // Capturing logic
+            if (siege.getStage().get() == Siege.Stage.CAPTURING) {
+                long timer = Duration.between(siege.getControlTime(), LocalDateTime.now()).toSeconds();
+                if (timer >= siege.getConfig().getVictoryTimer())
+                    endSiege();
             }
         }
 
