@@ -51,8 +51,8 @@ public class SiegeBarManager extends BukkitRunnable implements Listener {
                     break;
                 case CAPTURING:
                     elapsed = Duration.between(siege.getControlTime(), LocalDateTime.now()).toMillis();
-                    bossBar.setProgress(Math.min(elapsed / 1000.0 / siege.getConfig().getVictoryTimer(), 1.0));
-                    bossBar.setTitle(siege.getName() + ": " + String.format("%,d ", Math.round(((siege.getConfig().getVictoryTimer() * 1000.0) - elapsed) / 1000.0)) + I18nSupport.getInternationalisedComponent("Siege - To Capture").content());
+                    bossBar.setProgress(Math.min(elapsed / 1000.0 / siege.getConfig().getCaptureTimer(), 1.0));
+                    bossBar.setTitle(siege.getName() + ": " + String.format("%,d ", Math.round(((siege.getConfig().getCaptureTimer() * 1000.0) - elapsed) / 1000.0)) + I18nSupport.getInternationalisedComponent("Siege - To Capture").content());
                     break;
             }
 
