@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public class Siege extends Warfare {
     public enum Stage {
-        SUDDEN_DEATH, IN_PROGRESS, PREPARATION, INACTIVE
+        CAPTURING, SUDDEN_DEATH, IN_PROGRESS, PREPARATION, INACTIVE
     }
 
     @NotNull private final String name;
@@ -26,6 +26,7 @@ public class Siege extends Warfare {
     @Nullable private LocalDateTime startTime;
     @Nullable private OfflinePlayer player;
     private boolean control;
+    private LocalDateTime controlTime;
 
     public Siege(@NotNull String siegeName, @NotNull SiegeConfig siegeConfig) {
         name = siegeName;
@@ -69,6 +70,8 @@ public class Siege extends Warfare {
     public boolean leaderIsInControl() {return control;}
 
     public void setLeaderInControl(boolean b) {control = b;}
+    public void setControlTime(LocalDateTime controlTime) { this.controlTime = controlTime; }
+    public LocalDateTime getControlTime() { return controlTime; }
 
     public void start(@NotNull Player player, long cost) {
         for (String startCommand : config.getCommandsOnStart()) {
@@ -91,6 +94,7 @@ public class Siege extends Warfare {
                 name, player.getName(), cost));
         MovecraftRepair.getInstance().getEconomy().withdrawPlayer(player, cost);
         startTime = LocalDateTime.now();
+        controlTime = LocalDateTime.now();
         this.player = player;
         this.control = true;
         setStage(Stage.PREPARATION);

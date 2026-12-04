@@ -67,6 +67,7 @@ public class SiegeManager extends BukkitRunnable {
 
         for (Siege siege : sieges) {
             switch (siege.getStage().get()) {
+                case CAPTURING:
                 case IN_PROGRESS:
                 case SUDDEN_DEATH:
                     new SiegeProgressTask(siege).runTask(warfare);

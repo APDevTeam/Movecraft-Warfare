@@ -10,7 +10,7 @@ public class SiegeConfig {
     @NotNull private final String captureRegion;
     @NotNull private final List<Integer> daysOfWeek;
     @NotNull private final List<String> craftsToWin, commandsOnStart, commandsOnWin, commandsOnLose;
-    private final int scheduleStart, scheduleEnd, delayBeforeStart, duration, dailyIncome, cost, suddenDeathDuration;
+    private final int scheduleStart, scheduleEnd, delayBeforeStart, duration, dailyIncome, cost, suddenDeathDuration, captureTimer;
     private final boolean doubleCostPerOwnedSiegeRegion;
 
     public SiegeConfig(ConfigurationSection config) {
@@ -70,6 +70,15 @@ public class SiegeConfig {
             suddenDeathDuration = config.getInt("SiegeSuddenDeathDuration");
         } else {
             suddenDeathDuration = 0;
+        }
+
+        // Another optional addition, get if present, ignore if not
+        if(config.contains("CaptureTimer")) {
+            if(!config.isInt("CaptureTimer"))
+                throw new IllegalArgumentException("Invalid CaptureTimer");
+            captureTimer = config.getInt("CaptureTimer");
+        } else {
+            captureTimer = -1;
         }
     }
 
@@ -135,6 +144,8 @@ public class SiegeConfig {
     public int getSuddenDeathDuration() {
         return suddenDeathDuration;
     }
+
+    public long getCaptureTimer() { return captureTimer; }
 
     public boolean isDoubleCostPerOwnedSiegeRegion() {
         return doubleCostPerOwnedSiegeRegion;
