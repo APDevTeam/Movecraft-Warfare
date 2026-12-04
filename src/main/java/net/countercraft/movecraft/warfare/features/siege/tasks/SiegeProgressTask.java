@@ -67,10 +67,10 @@ public class SiegeProgressTask extends SiegeTask {
         if (siege.getConfig().getVictoryTimer() > 0 && siege.getConfig().getSuddenDeathDuration() <= 0) {
             // Handle state transitions
             if (siege.leaderIsInControl() && siege.getStage().get() == Siege.Stage.IN_PROGRESS) {
+                siege.setControlTime(LocalDateTime.now());
                 siege.setStage(Siege.Stage.CAPTURING);
             } else if (!siege.leaderIsInControl() && siege.getStage().get() == Siege.Stage.CAPTURING) {
                 siege.setStage(Siege.Stage.IN_PROGRESS);
-                siege.setControlTime(LocalDateTime.now());
                 if (timeLeft < siege.getConfig().getVictoryTimer())
                     endSiege(); // It's impossible to win now, so end the siege
             }
