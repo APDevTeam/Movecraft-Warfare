@@ -64,7 +64,7 @@ public class SiegeProgressTask extends SiegeTask {
         }
 
         // Victory Timer
-        if (siege.getConfig().getVictoryTimer() > 0) {
+        if (siege.getConfig().getVictoryTimer() > 0 && siege.getConfig().getSuddenDeathDuration() <= 0) {
             // Handle state transitions
             if (siege.leaderIsInControl() && siege.getStage().get() == Siege.Stage.IN_PROGRESS) {
                 siege.setStage(Siege.Stage.CAPTURING);
