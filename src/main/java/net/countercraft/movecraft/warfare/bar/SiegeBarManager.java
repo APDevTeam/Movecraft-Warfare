@@ -3,6 +3,7 @@ package net.countercraft.movecraft.warfare.bar;
 import net.countercraft.movecraft.warfare.bar.config.PlayerManager;
 import net.countercraft.movecraft.warfare.features.siege.Siege;
 import net.countercraft.movecraft.warfare.features.siege.events.*;
+import net.countercraft.movecraft.warfare.localisation.I18nSupport;
 import org.bukkit.Bukkit;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -47,6 +48,11 @@ public class SiegeBarManager extends BukkitRunnable implements Listener {
                     elapsed = Duration.between(siege.getStartTime(), LocalDateTime.now()).toMillis() - ((siege.getConfig().getDuration() - siege.getConfig().getSuddenDeathDuration()) * 1000L);
                     bossBar.setProgress(Math.min(elapsed / 1000.0 / siege.getConfig().getSuddenDeathDuration(), 1.0));
                     bossBar.setTitle(siege.getName() + ": " + String.format("%,d", Math.round(((siege.getConfig().getSuddenDeathDuration() * 1000.0) - elapsed) / 1000.0)));
+                    break;
+                case CAPTURING:
+                    elapsed = Duration.between(siege.getControlTime(), LocalDateTime.now()).toMillis();
+                    bossBar.setProgress(Math.min(elapsed / 1000.0 / siege.getConfig().getCaptureTimer(), 1.0));
+                    bossBar.setTitle(siege.getName() + ": " + String.format("%,d ", Math.round(((siege.getConfig().getCaptureTimer() * 1000.0) - elapsed) / 1000.0)) + I18nSupport.getInternationalisedComponent("Siege - To Capture").content());
                     break;
             }
 
