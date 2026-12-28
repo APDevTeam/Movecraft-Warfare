@@ -71,6 +71,7 @@ public final class MovecraftWarfare extends JavaPlugin {
             assaultManager = new AssaultManager(this);
             assaultManager.runTaskTimerAsynchronously(this, 0, 20);
 
+            Config.AssaultRequireOwnership = getConfig().getBoolean("AssaultRequireOwnership", true);
             Config.AssaultDamagesCapPercent = getConfig().getDouble("AssaultDamagesCapPercent", 1.0);
             Config.AssaultCooldownHours = getConfig().getInt("AssaultCooldownHours", 24);
             Config.AssaultDelay = getConfig().getInt("AssaultDelay", 1800);

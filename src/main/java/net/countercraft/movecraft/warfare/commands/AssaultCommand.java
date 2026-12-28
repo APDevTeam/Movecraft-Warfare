@@ -63,7 +63,7 @@ public class AssaultCommand implements CommandExecutor {
                     MOVECRAFT_COMMAND_PREFIX + I18nSupport.getInternationalisedString("Assault - Region Not Found"));
             return true;
         }
-        if (!AssaultUtils.ownsRegions(player)) {
+        if (Config.AssaultRequireOwnership && !AssaultUtils.ownsRegions(player)) {
             player.sendMessage(
                     MOVECRAFT_COMMAND_PREFIX + I18nSupport.getInternationalisedString("Assault - No Regions Owned"));
             return true;
