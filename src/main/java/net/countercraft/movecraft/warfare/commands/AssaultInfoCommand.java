@@ -53,16 +53,18 @@ public class AssaultInfoCommand implements CommandExecutor {
             return true;
         }
 
-        if (!AssaultUtils.ownsRegions(player)) {
+        if (Config.AssaultRequireOwnership && !AssaultUtils.ownsRegions(player)) {
             player.sendMessage(
                     MOVECRAFT_COMMAND_PREFIX + I18nSupport.getInternationalisedString("Assault - No Regions Owned"));
             return true;
         }
 
         HashSet<String> siegeRegions = new HashSet<>();
-        for (Siege siege : MovecraftWarfare.getInstance().getSiegeManager().getSieges()) {
-            siegeRegions.add(siege.getConfig().getCaptureRegion().toUpperCase());
-            siegeRegions.add(siege.getConfig().getAttackRegion().toUpperCase());
+        if (Config.SiegeEnable) {
+            for (Siege siege : MovecraftWarfare.getInstance().getSiegeManager().getSieges()) {
+                siegeRegions.add(siege.getConfig().getCaptureRegion().toUpperCase());
+                siegeRegions.add(siege.getConfig().getAttackRegion().toUpperCase());
+            }
         }
         String assaultRegion = MovecraftWorldGuard.getInstance().getWGUtils().getAssaultableRegion(player.getLocation(),
                 siegeRegions);

@@ -10,6 +10,7 @@ public class Config {
 
     // Assault
     public static boolean AssaultEnable;
+    public static boolean AssaultRequireOwnership;
     public static double AssaultDamagesCapPercent;
     public static int AssaultCooldownHours;
     public static int AssaultDelay;
